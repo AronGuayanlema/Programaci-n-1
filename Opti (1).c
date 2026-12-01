@@ -282,7 +282,7 @@ void eliminar_producto(char nombres[5][50], int cantidades[], float tiempos[], i
     printf("Producto eliminado: %s\n", nombres[op]);
     for(int i = op; i < *canproductos - 1; i++){
         strcpy(nombres[i], nombres[i + 1]);
-        cantidades[i] = cantidades[i + 1]; /* NUEVO: mover tambien la demanda. */
+        cantidades[i] = cantidades[i + 1];
         tiempos[i] = tiempos[i + 1];
         stocks[i] = stocks[i + 1];
         materiales_req[i] = materiales_req[i + 1];
@@ -294,7 +294,7 @@ void eliminar_producto(char nombres[5][50], int cantidades[], float tiempos[], i
 float calcular_tiempo_total(int cantidades[], float tiempos[], int canproductos){
     float tiempo_total = 0;
     for(int i = 0; i < canproductos; i++){
-        tiempo_total += cantidades[i] * tiempos[i]; /* NUEVO: cantidad por tiempo. */
+        tiempo_total += cantidades[i] * tiempos[i];
     }
     return tiempo_total;
 }
@@ -302,7 +302,7 @@ float calcular_tiempo_total(int cantidades[], float tiempos[], int canproductos)
 int calcular_material_total(int cantidades[], int materiales_req[], int canproductos){
     int material_total = 0;
     for(int i = 0; i < canproductos; i++){
-        material_total += cantidades[i] * materiales_req[i]; /* NUEVO: cantidad por material. */
+        material_total += cantidades[i] * materiales_req[i];
     }
     return material_total;
 }
